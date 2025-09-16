@@ -1,0 +1,2040 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Taller #2 Georreferenciación con Datos Abiertos de Colombia &#8212; taller_2_geo</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'taller_2_geo';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Taller #2 Georreferenciación" href="intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="taller_2_geo - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="taller_2_geo - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Taller #2 Georreferenciación
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Taller #2 Georreferenciación con Datos Abiertos de Colombia</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Ftaller_2_geo.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/taller_2_geo.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Taller #2 Georreferenciación con Datos Abiertos de Colombia</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contextualizacion">1. Contextualización</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#que-es-el-ipm">1.1 ¿Qué es el IPM?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lugares-encuestados">1.2 Lugares encuestados</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-utilizadas">1.3 Variables utilizadas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivo">1.4 Objetivo</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preprocesamiento-de-los-datos">2. Preprocesamiento de los datos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#librerias">Librerías</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#georreferenciacion">3. Georreferenciación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusiones-del-taller">4. Conclusiones del taller</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="taller-2-georreferenciacion-con-datos-abiertos-de-colombia">
+<h1>Taller #2 Georreferenciación con Datos Abiertos de Colombia<a class="headerlink" href="#taller-2-georreferenciacion-con-datos-abiertos-de-colombia" title="Link to this heading">#</a></h1>
+<p>Por: Hector Sanjuan Fabregas</p>
+<section id="contextualizacion">
+<h2>1. Contextualización<a class="headerlink" href="#contextualizacion" title="Link to this heading">#</a></h2>
+<p>Para la realización de este taller se usó el dataset de índice de pobreza multidimensional en Colombia en el año 2024, que reposa en el catálogo central de datos del DANE. Para más información acerca de estos datos puede acudir al siguiente enlace:</p>
+<p><a class="reference external" href="https://microdatos.dane.gov.co/index.php/catalog/860">https://microdatos.dane.gov.co/index.php/catalog/860</a></p>
+<section id="que-es-el-ipm">
+<h3>1.1 ¿Qué es el IPM?<a class="headerlink" href="#que-es-el-ipm" title="Link to this heading">#</a></h3>
+<p>El índice de pobreza multidimensional o IPM surge como una medida de pobreza que no solo abarca los ingresos del individuo, sino también información sobre diferentes dimensiones y variables del bienestar de los hogares como lo pueden ser: condiciones educativas del hogar, las condiciones de la niñez y juventud, trabajo, salud y acceso a servicios públicos domiciliarios y condiciones de la vivienda, etc.</p>
+<p>Por tanto, este índice no mide únicamente la pobreza a nivel monetario, sino que sirve también para reflejar las privaciones a las que se debe enfrentar un hogar en Colombia.</p>
+<p>El IPM se calculó tanto para individuos como para hogares de diversas regiones de Colombia. Para este análisis se hará uso del índice para hogares. Así mismo, debemos de tener en cuenta que se evaluaron 23 variables, y que un hogar se cataloga como “pobre” si el índice es superior o igual a 1/3.</p>
+</section>
+<section id="lugares-encuestados">
+<h3>1.2 Lugares encuestados<a class="headerlink" href="#lugares-encuestados" title="Link to this heading">#</a></h3>
+<p>Para este estudio se obtuvieron registros de las siguientes regiones, y departamentos, del país:</p>
+<ol class="arabic simple">
+<li><p>Región Caribe (Atlántico, Bolívar, Cesar, Córdoba, Sucre, Magdalena, La Guajira).</p></li>
+<li><p>Región Oriental (Norte de Santander, Santander, Boyacá, Cundinamarca, Meta y Centros Poblados y Rural disperso de Bogotá).</p></li>
+<li><p>Región Central (Caldas, Risaralda, Quindío, Tolima, Huila, Caquetá, Antioquia).</p></li>
+<li><p>Región Pacífica (Chocó, Cauca, Nariño, Valle de Cauca).</p></li>
+<li><p>Región Bogotá (Cabecera).</p></li>
+<li><p>San Andrés.</p></li>
+<li><p>Región Amazonía-Orinoquía (Arauca, Casanare, Putumayo, Amazonas, Guainía, Guaviare, Vaupés, Vichada).</p></li>
+</ol>
+</section>
+<section id="variables-utilizadas">
+<h3>1.3 Variables utilizadas<a class="headerlink" href="#variables-utilizadas" title="Link to this heading">#</a></h3>
+<p>Las variables utilizadas por el DANE para el cálculo del IPM de los hogares encuestados fueron las siguientes:</p>
+<ul class="simple">
+<li><p>Privación por bajo logro educativo</p></li>
+<li><p>Privación por analfabetismo</p></li>
+<li><p>Privación por inasistencia escolar</p></li>
+<li><p>Privación por rezago escolar</p></li>
+<li><p>Privación por barreras de acceso a servicios para el cuidado de la primera infancia:</p></li>
+<li><p>Privación por trabajo infantil</p></li>
+<li><p>Privación por desempleo de larga duración</p></li>
+<li><p>Privación por trabajo informal</p></li>
+<li><p>Privación por sin aseguramiento a salud</p></li>
+<li><p>Privación por barreras de acceso a salud dada una necesidad</p></li>
+<li><p>Privación por sin acceso a fuente de agua mejorada</p></li>
+<li><p>Privación por inadecuada eliminación de excretas</p></li>
+<li><p>Privación por material inadecuado de pisos</p></li>
+<li><p>Privación por material inadecuado de paredes exteriores</p></li>
+<li><p>Privación por hacinamiento crítico</p></li>
+</ul>
+<p>Además se realizaron preguntas del tipo: ¿El hogar tiene conexión a internet? ¿cuántas personas componen este hogar? o ¿con qué tipo de servicio sanitario cuenta el hogar? para así completar las 23 variables usadas en el dataset seleccionado.</p>
+</section>
+<section id="objetivo">
+<h3>1.4 Objetivo<a class="headerlink" href="#objetivo" title="Link to this heading">#</a></h3>
+<p>El objetivo de este taller es analizar mediante un mapa la información recogida por el DANE y hacer una comparación departamental de la pobreza en el país según el índice de pobreza multidimensional de los encuestados.</p>
+<p>Luego de este contexto, pasemos ahora sí con la georreferenciación.</p>
+</section>
+</section>
+<section id="preprocesamiento-de-los-datos">
+<h2>2. Preprocesamiento de los datos<a class="headerlink" href="#preprocesamiento-de-los-datos" title="Link to this heading">#</a></h2>
+<section id="librerias">
+<h3>Librerías<a class="headerlink" href="#librerias" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>                     
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">)</span> 
+<span class="kn">import</span><span class="w"> </span><span class="nn">janitor</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jan</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">descartes</span> 
+</pre></div>
+</div>
+</div>
+</div>
+<p>Se importa el <code class="docutils literal notranslate"><span class="pre">shapefile</span></code> utilizado en clase para georreferenciar a Colombia a nivel departamental:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mapa_col</span><span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="s2">&quot;C:/DataViz/Clase5_Georreferenciación/coordenadas/COLOMBIA/COLOMBIA.shp&quot;</span><span class="p">,</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;latin1&quot;</span><span class="p">)</span>
+
+<span class="n">mapa_col</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>OBJECTID</th>
+      <th>DPTO_CCDGO</th>
+      <th>DPTO_NANO_</th>
+      <th>DPTO_CNMBR</th>
+      <th>DPTO_CACTO</th>
+      <th>DPTO_NAREA</th>
+      <th>DPTO_CSMBL</th>
+      <th>DPTO_NANO</th>
+      <th>PAIS_PAIS_</th>
+      <th>SHAPE_Leng</th>
+      <th>SHAPE_Area</th>
+      <th>geometry</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>05</td>
+      <td>1886</td>
+      <td>ANTIOQUIA</td>
+      <td>Constitucion Politica de 1886</td>
+      <td>6.306333e+10</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>1</td>
+      <td>21.137035</td>
+      <td>5.155783</td>
+      <td>POLYGON ((-76.40481 8.85708, -76.4044 8.85625,...</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>08</td>
+      <td>1910</td>
+      <td>ATLANTICO</td>
+      <td>Ley 21 de 1910</td>
+      <td>3.326730e+09</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>2</td>
+      <td>2.461077</td>
+      <td>0.274825</td>
+      <td>POLYGON ((-74.82969 11.04992, -74.82937 11.049...</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>11</td>
+      <td>0</td>
+      <td>BOGOTA D.C.</td>
+      <td>None</td>
+      <td>1.633209e+09</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>3</td>
+      <td>3.731288</td>
+      <td>0.133045</td>
+      <td>POLYGON ((-74.07274 4.83565, -74.07217 4.83505...</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>13</td>
+      <td>1886</td>
+      <td>BOLIVAR</td>
+      <td>Constitucion Politica de 1886</td>
+      <td>2.666559e+10</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>4</td>
+      <td>15.706980</td>
+      <td>2.191055</td>
+      <td>MULTIPOLYGON (((-75.24966 10.79804, -75.24926 ...</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>15</td>
+      <td>1886</td>
+      <td>BOYACA</td>
+      <td>Constitucion Politica de 1886</td>
+      <td>2.307705e+10</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>5</td>
+      <td>15.280968</td>
+      <td>1.883315</td>
+      <td>POLYGON ((-72.01129 7.00944, -72.01029 7.00912...</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mapa_col</span><span class="p">[</span><span class="s1">&#39;DPTO_CNMBR&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s1">&#39;NARI?O&#39;</span><span class="p">:</span><span class="s1">&#39;NARIÑO&#39;</span><span class="p">,},</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Vemos que cuenta tanto con el código del departamento (<code class="docutils literal notranslate"><span class="pre">DPTO_CCDGO</span></code>) como con el <code class="docutils literal notranslate"><span class="pre">geometry</span></code> lo que nos será útil para graficar la información.</p>
+<p>Por otro lado, tenemos el dataset del IPM:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;C:/DataViz/Clase5_Georreferenciación/BasesDatos-IMP-2024/Hogares (Departamental)/Hogares (Departamental) 2024.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>PERIODO</th>
+      <th>DIRECTORIO</th>
+      <th>SECUENCIA_P</th>
+      <th>SECUENCIA_ENCUESTA</th>
+      <th>P5010</th>
+      <th>P8526</th>
+      <th>P8530</th>
+      <th>P1075</th>
+      <th>P1077S21</th>
+      <th>P1077S22</th>
+      <th>...</th>
+      <th>desempleo_larga_duracion</th>
+      <th>empleo_formal</th>
+      <th>acueducto</th>
+      <th>alcantarillado</th>
+      <th>pisos</th>
+      <th>paredes</th>
+      <th>hacinamiento</th>
+      <th>IPM</th>
+      <th>POBRE</th>
+      <th>FEXP</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>20240835</td>
+      <td>8219789</td>
+      <td>1</td>
+      <td>1</td>
+      <td>3</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+      <td>1</td>
+      <td>...</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0.19</td>
+      <td>0</td>
+      <td>5861.689791</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>20240835</td>
+      <td>8219790</td>
+      <td>1</td>
+      <td>1</td>
+      <td>3</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>...</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.10</td>
+      <td>0</td>
+      <td>1461.312494</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>20240835</td>
+      <td>8219791</td>
+      <td>1</td>
+      <td>1</td>
+      <td>3</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+      <td>1</td>
+      <td>...</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>0</td>
+      <td>993.304466</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>20240835</td>
+      <td>8219792</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+      <td>1</td>
+      <td>...</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.20</td>
+      <td>0</td>
+      <td>839.647004</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>20240835</td>
+      <td>8219793</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>...</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.20</td>
+      <td>0</td>
+      <td>518.428829</td>
+    </tr>
+  </tbody>
+</table>
+<p>5 rows × 32 columns</p>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">tail</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>PERIODO</th>
+      <th>DIRECTORIO</th>
+      <th>SECUENCIA_P</th>
+      <th>SECUENCIA_ENCUESTA</th>
+      <th>P5010</th>
+      <th>P8526</th>
+      <th>P8530</th>
+      <th>P1075</th>
+      <th>P1077S21</th>
+      <th>P1077S22</th>
+      <th>...</th>
+      <th>desempleo_larga_duracion</th>
+      <th>empleo_formal</th>
+      <th>acueducto</th>
+      <th>alcantarillado</th>
+      <th>pisos</th>
+      <th>paredes</th>
+      <th>hacinamiento</th>
+      <th>IPM</th>
+      <th>POBRE</th>
+      <th>FEXP</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>85382</th>
+      <td>20240835</td>
+      <td>8369526</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+      <td>6</td>
+      <td>5</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+      <td>...</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.32</td>
+      <td>0</td>
+      <td>11.789829</td>
+    </tr>
+    <tr>
+      <th>85383</th>
+      <td>20240835</td>
+      <td>8369527</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>3</td>
+      <td>5</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+      <td>...</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.28</td>
+      <td>0</td>
+      <td>14.737286</td>
+    </tr>
+    <tr>
+      <th>85384</th>
+      <td>20240835</td>
+      <td>8369528</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+      <td>6</td>
+      <td>6</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+      <td>...</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.38</td>
+      <td>1</td>
+      <td>30.327235</td>
+    </tr>
+    <tr>
+      <th>85385</th>
+      <td>20240835</td>
+      <td>8369529</td>
+      <td>1</td>
+      <td>1</td>
+      <td>3</td>
+      <td>6</td>
+      <td>5</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>...</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.37</td>
+      <td>1</td>
+      <td>24.958534</td>
+    </tr>
+    <tr>
+      <th>85386</th>
+      <td>20240835</td>
+      <td>8369530</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>6</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>...</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.33</td>
+      <td>0</td>
+      <td>33.308511</td>
+    </tr>
+  </tbody>
+</table>
+<p>5 rows × 32 columns</p>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">shape</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(85387, 32)
+</pre></div>
+</div>
+</div>
+</div>
+<p>El dataset cuenta 85 mil registros y 32 variables, entre las cuales se encuentran las 23 con las que se construye el IPM y el IPM como tal, así como también el departamento en donde fue encuestado cada hogar.</p>
+<p>Veamos los nombres de cada variable para filtrar y obtener únicamente las de interés para este análisis las cuales son: el departamento donde se tiene el regsitro y el IPM del hogar registrado.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">=</span><span class="n">jan</span><span class="o">.</span><span class="n">clean_names</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">data</span><span class="o">.</span><span class="n">columns</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Index([&#39;periodo&#39;, &#39;directorio&#39;, &#39;secuencia_p&#39;, &#39;secuencia_encuesta&#39;, &#39;p5010&#39;,
+       &#39;p8526&#39;, &#39;p8530&#39;, &#39;p1075&#39;, &#39;p1077s21&#39;, &#39;p1077s22&#39;, &#39;p1077s23&#39;,
+       &#39;departamento&#39;, &#39;personas&#39;, &#39;fex_c&#39;, &#39;logro_educativo&#39;, &#39;analfabetismo&#39;,
+       &#39;inansistencia_escolar&#39;, &#39;rezago_escolar&#39;, &#39;atencion_integral&#39;,
+       &#39;trabajo_infantil&#39;, &#39;aseguramiento_salud&#39;, &#39;barreras_acceso_salud&#39;,
+       &#39;desempleo_larga_duracion&#39;, &#39;empleo_formal&#39;, &#39;acueducto&#39;,
+       &#39;alcantarillado&#39;, &#39;pisos&#39;, &#39;paredes&#39;, &#39;hacinamiento&#39;, &#39;ipm&#39;, &#39;pobre&#39;,
+       &#39;fexp&#39;],
+      dtype=&#39;object&#39;)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_ipm</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,[</span><span class="s2">&quot;departamento&quot;</span><span class="p">,</span><span class="s2">&quot;ipm&quot;</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Verificamos que el filtro se haya realizado correctamente:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_ipm</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>departamento</th>
+      <th>ipm</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>8</td>
+      <td>0.19</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>8</td>
+      <td>0.10</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>8</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>8</td>
+      <td>0.20</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>8</td>
+      <td>0.20</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Revisemos la existencia de datos faltantes por medio de <code class="docutils literal notranslate"><span class="pre">.info()</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_ipm</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;pandas.core.frame.DataFrame&#39;&gt;
+RangeIndex: 85387 entries, 0 to 85386
+Data columns (total 2 columns):
+ #   Column        Non-Null Count  Dtype  
+---  ------        --------------  -----  
+ 0   departamento  85387 non-null  int64  
+ 1   ipm           85387 non-null  float64
+dtypes: float64(1), int64(1)
+memory usage: 1.3 MB
+</pre></div>
+</div>
+</div>
+</div>
+<p>Dado que no contamos con datos faltantes, continuemos con el preprocesamiento.</p>
+<p>Ahora, veamos un resumen del IPM:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_ipm</span><span class="p">[</span><span class="s1">&#39;departamento&#39;</span><span class="p">]</span><span class="o">=</span><span class="n">data_ipm</span><span class="p">[</span><span class="s1">&#39;departamento&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;object&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_ipm</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>ipm</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>85387.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>0.208382</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>0.121930</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>0.100000</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>0.200000</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>0.300000</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>0.850000</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>De este podemos concluir que:</p>
+<ul class="simple">
+<li><p>En la encuesta realizada, el país tiene en promedio un <strong>IPM</strong> del 0.21 aproximadamente.</p></li>
+<li><p>El 75% de los hogares encuestados tienen un <strong>IPM</strong> por debajo de 0.3, por lo que menos del 25% de los encuestados son catalogados como pobres.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_ipm</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">column</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;ipm&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: &gt;
+</pre></div>
+</div>
+<img alt="_images/4e0a0fa314b1e6a7a959691e0c69a7e4702d70ac8273db08029ff8d0b385a2df.png" src="_images/4e0a0fa314b1e6a7a959691e0c69a7e4702d70ac8273db08029ff8d0b385a2df.png" />
+</div>
+</div>
+<p>Rápidamente por medio de este boxplot simple podemos ver que existen valores atípicos, que no serán tratados ya que son estos valores los que nos indican qué tantas privaciones debe afrontar un hogar, y no hay ningún valor que esté fuera del rango permitido por el índice (0-1).</p>
+<p>Ahora, por medio de un <code class="docutils literal notranslate"><span class="pre">groupby()</span></code>, se halla el promedio del IPM por departamento y se almacena en el dataframe <code class="docutils literal notranslate"><span class="pre">resum</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resum</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">data_ipm</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;departamento&quot;</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+         <span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">ipm_promedio</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;ipm&quot;</span><span class="p">,</span> <span class="s2">&quot;mean&quot;</span><span class="p">))</span>
+         <span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">resum</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>departamento</th>
+      <th>ipm_promedio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>5</td>
+      <td>0.19</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>8</td>
+      <td>0.20</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>11</td>
+      <td>0.14</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>13</td>
+      <td>0.21</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>15</td>
+      <td>0.19</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>17</td>
+      <td>0.18</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>18</td>
+      <td>0.21</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>19</td>
+      <td>0.20</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>20</td>
+      <td>0.21</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>23</td>
+      <td>0.24</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>25</td>
+      <td>0.17</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>27</td>
+      <td>0.27</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>41</td>
+      <td>0.20</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>44</td>
+      <td>0.27</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>47</td>
+      <td>0.22</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>50</td>
+      <td>0.19</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>52</td>
+      <td>0.22</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>54</td>
+      <td>0.22</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>63</td>
+      <td>0.17</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>66</td>
+      <td>0.19</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>68</td>
+      <td>0.18</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>70</td>
+      <td>0.24</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>73</td>
+      <td>0.21</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>76</td>
+      <td>0.17</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>81</td>
+      <td>0.22</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>85</td>
+      <td>0.19</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>86</td>
+      <td>0.20</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>88</td>
+      <td>0.16</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>91</td>
+      <td>0.19</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>94</td>
+      <td>0.29</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>95</td>
+      <td>0.22</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>97</td>
+      <td>0.23</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>99</td>
+      <td>0.34</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Veamos como se encuentran registrados los departamentos en ambos dataframes (<code class="docutils literal notranslate"><span class="pre">mapa_col</span></code> y <code class="docutils literal notranslate"><span class="pre">resum</span></code>) con el fin de usar esta variable para unir la información contenida en ambos.</p>
+<p><strong>Para <code class="docutils literal notranslate"><span class="pre">data_ipm</span></code></strong>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resum</span><span class="p">[</span><span class="s1">&#39;departamento&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([5, 8, 11, 13, 15, 17, 18, 19, 20, 23, 25, 27, 41, 44, 47, 50, 52,
+       54, 63, 66, 68, 70, 73, 76, 81, 85, 86, 88, 91, 94, 95, 97, 99],
+      dtype=object)
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Para <code class="docutils literal notranslate"><span class="pre">mapa_col</span></code></strong>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mapa_col</span><span class="p">[</span><span class="s1">&#39;DPTO_CCDGO&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([&#39;05&#39;, &#39;08&#39;, &#39;11&#39;, &#39;13&#39;, &#39;15&#39;, &#39;17&#39;, &#39;18&#39;, &#39;19&#39;, &#39;20&#39;, &#39;23&#39;, &#39;25&#39;,
+       &#39;27&#39;, &#39;41&#39;, &#39;44&#39;, &#39;47&#39;, &#39;50&#39;, &#39;52&#39;, &#39;54&#39;, &#39;63&#39;, &#39;66&#39;, &#39;68&#39;, &#39;70&#39;,
+       &#39;73&#39;, &#39;76&#39;, &#39;81&#39;, &#39;85&#39;, &#39;86&#39;, &#39;91&#39;, &#39;94&#39;, &#39;95&#39;, &#39;97&#39;, &#39;99&#39;, &#39;88&#39;],
+      dtype=object)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Como vemos, en ambos casos los departamentos se encuentran registrados por el código asignado por el DANE para su identificación, y se encuentran los mismos valores, salvo que los valores para <code class="docutils literal notranslate"><span class="pre">data_ipm</span></code> no cuentan con las comillas con las que sí cuenta el otro dataset. Cambiemos eso:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mal_car</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">13</span><span class="p">,</span><span class="mi">15</span><span class="p">,</span><span class="mi">17</span><span class="p">,</span><span class="mi">18</span><span class="p">,</span><span class="mi">19</span><span class="p">,</span><span class="mi">20</span><span class="p">,</span><span class="mi">23</span><span class="p">,</span><span class="mi">25</span><span class="p">,</span><span class="mi">27</span><span class="p">,</span><span class="mi">41</span><span class="p">,</span><span class="mi">44</span><span class="p">,</span><span class="mi">47</span><span class="p">,</span><span class="mi">50</span><span class="p">,</span><span class="mi">52</span><span class="p">,</span><span class="mi">54</span><span class="p">,</span><span class="mi">63</span><span class="p">,</span><span class="mi">66</span><span class="p">,</span><span class="mi">68</span><span class="p">,</span><span class="mi">70</span><span class="p">,</span><span class="mi">73</span><span class="p">,</span><span class="mi">76</span><span class="p">,</span><span class="mi">81</span><span class="p">,</span><span class="mi">85</span><span class="p">,</span><span class="mi">86</span><span class="p">,</span><span class="mi">91</span><span class="p">,</span><span class="mi">94</span><span class="p">,</span><span class="mi">95</span><span class="p">,</span><span class="mi">97</span><span class="p">,</span><span class="mi">99</span><span class="p">,</span><span class="mi">88</span><span class="p">]</span>  <span class="c1"># Caracteres que queremos cambiar</span>
+<span class="n">bien_car</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;05&#39;</span><span class="p">,</span> <span class="s1">&#39;08&#39;</span><span class="p">,</span> <span class="s1">&#39;11&#39;</span><span class="p">,</span> <span class="s1">&#39;13&#39;</span><span class="p">,</span> <span class="s1">&#39;15&#39;</span><span class="p">,</span> <span class="s1">&#39;17&#39;</span><span class="p">,</span> <span class="s1">&#39;18&#39;</span><span class="p">,</span> <span class="s1">&#39;19&#39;</span><span class="p">,</span> <span class="s1">&#39;20&#39;</span><span class="p">,</span> <span class="s1">&#39;23&#39;</span><span class="p">,</span> <span class="s1">&#39;25&#39;</span><span class="p">,</span>
+       <span class="s1">&#39;27&#39;</span><span class="p">,</span> <span class="s1">&#39;41&#39;</span><span class="p">,</span> <span class="s1">&#39;44&#39;</span><span class="p">,</span> <span class="s1">&#39;47&#39;</span><span class="p">,</span> <span class="s1">&#39;50&#39;</span><span class="p">,</span> <span class="s1">&#39;52&#39;</span><span class="p">,</span> <span class="s1">&#39;54&#39;</span><span class="p">,</span> <span class="s1">&#39;63&#39;</span><span class="p">,</span> <span class="s1">&#39;66&#39;</span><span class="p">,</span> <span class="s1">&#39;68&#39;</span><span class="p">,</span> <span class="s1">&#39;70&#39;</span><span class="p">,</span>
+       <span class="s1">&#39;73&#39;</span><span class="p">,</span> <span class="s1">&#39;76&#39;</span><span class="p">,</span> <span class="s1">&#39;81&#39;</span><span class="p">,</span> <span class="s1">&#39;85&#39;</span><span class="p">,</span> <span class="s1">&#39;86&#39;</span><span class="p">,</span> <span class="s1">&#39;91&#39;</span><span class="p">,</span> <span class="s1">&#39;94&#39;</span><span class="p">,</span> <span class="s1">&#39;95&#39;</span><span class="p">,</span> <span class="s1">&#39;97&#39;</span><span class="p">,</span> <span class="s1">&#39;99&#39;</span><span class="p">,</span> <span class="s1">&#39;88&#39;</span><span class="p">]</span> <span class="c1"># Caracteres por los que queremos cambiar</span>
+
+<span class="n">munic_1</span><span class="o">=</span><span class="n">resum</span><span class="p">[</span><span class="s1">&#39;departamento&#39;</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mal_car</span><span class="p">)):</span>  <span class="c1"># Este for recorre cada elemento de cada municipio reemplazando los caracteres malos</span>
+    <span class="n">munic_1</span> <span class="o">=</span> <span class="n">munic_1</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">mal_car</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">bien_car</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="c1"># Reemplazamos los caracteres</span>
+             
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">munic_1</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([&#39;05&#39;, &#39;08&#39;, &#39;11&#39;, &#39;13&#39;, &#39;15&#39;, &#39;17&#39;, &#39;18&#39;, &#39;19&#39;, &#39;20&#39;, &#39;23&#39;, &#39;25&#39;,
+       &#39;27&#39;, &#39;41&#39;, &#39;44&#39;, &#39;47&#39;, &#39;50&#39;, &#39;52&#39;, &#39;54&#39;, &#39;63&#39;, &#39;66&#39;, &#39;68&#39;, &#39;70&#39;,
+       &#39;73&#39;, &#39;76&#39;, &#39;81&#39;, &#39;85&#39;, &#39;86&#39;, &#39;88&#39;, &#39;91&#39;, &#39;94&#39;, &#39;95&#39;, &#39;97&#39;, &#39;99&#39;],
+      dtype=object)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Ahora, creamos la variable de concatenación:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resum</span><span class="p">[</span><span class="s1">&#39;codigo&#39;</span><span class="p">]</span><span class="o">=</span> <span class="n">munic_1</span>
+<span class="n">mapa_col</span><span class="p">[</span><span class="s1">&#39;codigo&#39;</span><span class="p">]</span><span class="o">=</span><span class="n">mapa_col</span><span class="p">[</span><span class="s1">&#39;DPTO_CCDGO&#39;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Y concatenamos los datasets:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_final</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">mapa_col</span><span class="p">,</span> <span class="n">resum</span> <span class="p">,</span> <span class="n">on</span> <span class="o">=</span><span class="s1">&#39;codigo&#39;</span><span class="p">,</span> <span class="n">how</span> <span class="o">=</span> <span class="s1">&#39;outer&#39;</span><span class="p">)</span>
+<span class="n">data_final</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>OBJECTID</th>
+      <th>DPTO_CCDGO</th>
+      <th>DPTO_NANO_</th>
+      <th>DPTO_CNMBR</th>
+      <th>DPTO_CACTO</th>
+      <th>DPTO_NAREA</th>
+      <th>DPTO_CSMBL</th>
+      <th>DPTO_NANO</th>
+      <th>PAIS_PAIS_</th>
+      <th>SHAPE_Leng</th>
+      <th>SHAPE_Area</th>
+      <th>geometry</th>
+      <th>codigo</th>
+      <th>departamento</th>
+      <th>ipm_promedio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>05</td>
+      <td>1886</td>
+      <td>ANTIOQUIA</td>
+      <td>Constitucion Politica de 1886</td>
+      <td>6.306333e+10</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>1</td>
+      <td>21.137035</td>
+      <td>5.155783</td>
+      <td>POLYGON ((-76.40481 8.85708, -76.4044 8.85625,...</td>
+      <td>05</td>
+      <td>5</td>
+      <td>0.19</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>08</td>
+      <td>1910</td>
+      <td>ATLANTICO</td>
+      <td>Ley 21 de 1910</td>
+      <td>3.326730e+09</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>2</td>
+      <td>2.461077</td>
+      <td>0.274825</td>
+      <td>POLYGON ((-74.82969 11.04992, -74.82937 11.049...</td>
+      <td>08</td>
+      <td>8</td>
+      <td>0.20</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>11</td>
+      <td>0</td>
+      <td>BOGOTA D.C.</td>
+      <td>None</td>
+      <td>1.633209e+09</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>3</td>
+      <td>3.731288</td>
+      <td>0.133045</td>
+      <td>POLYGON ((-74.07274 4.83565, -74.07217 4.83505...</td>
+      <td>11</td>
+      <td>11</td>
+      <td>0.14</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>13</td>
+      <td>1886</td>
+      <td>BOLIVAR</td>
+      <td>Constitucion Politica de 1886</td>
+      <td>2.666559e+10</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>4</td>
+      <td>15.706980</td>
+      <td>2.191055</td>
+      <td>MULTIPOLYGON (((-75.24966 10.79804, -75.24926 ...</td>
+      <td>13</td>
+      <td>13</td>
+      <td>0.21</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>15</td>
+      <td>1886</td>
+      <td>BOYACA</td>
+      <td>Constitucion Politica de 1886</td>
+      <td>2.307705e+10</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>5</td>
+      <td>15.280968</td>
+      <td>1.883315</td>
+      <td>POLYGON ((-72.01129 7.00944, -72.01029 7.00912...</td>
+      <td>15</td>
+      <td>15</td>
+      <td>0.19</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mapa_col</span><span class="p">[</span><span class="s1">&#39;ipm&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">data_final</span><span class="p">[</span><span class="s2">&quot;ipm_promedio&quot;</span><span class="p">]</span>
+<span class="n">mapa_col</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>OBJECTID</th>
+      <th>DPTO_CCDGO</th>
+      <th>DPTO_NANO_</th>
+      <th>DPTO_CNMBR</th>
+      <th>DPTO_CACTO</th>
+      <th>DPTO_NAREA</th>
+      <th>DPTO_CSMBL</th>
+      <th>DPTO_NANO</th>
+      <th>PAIS_PAIS_</th>
+      <th>SHAPE_Leng</th>
+      <th>SHAPE_Area</th>
+      <th>geometry</th>
+      <th>codigo</th>
+      <th>ipm</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>05</td>
+      <td>1886</td>
+      <td>ANTIOQUIA</td>
+      <td>Constitucion Politica de 1886</td>
+      <td>6.306333e+10</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>1</td>
+      <td>21.137035</td>
+      <td>5.155783</td>
+      <td>POLYGON ((-76.40481 8.85708, -76.4044 8.85625,...</td>
+      <td>05</td>
+      <td>0.19</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>08</td>
+      <td>1910</td>
+      <td>ATLANTICO</td>
+      <td>Ley 21 de 1910</td>
+      <td>3.326730e+09</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>2</td>
+      <td>2.461077</td>
+      <td>0.274825</td>
+      <td>POLYGON ((-74.82969 11.04992, -74.82937 11.049...</td>
+      <td>08</td>
+      <td>0.20</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>11</td>
+      <td>0</td>
+      <td>BOGOTA D.C.</td>
+      <td>None</td>
+      <td>1.633209e+09</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>3</td>
+      <td>3.731288</td>
+      <td>0.133045</td>
+      <td>POLYGON ((-74.07274 4.83565, -74.07217 4.83505...</td>
+      <td>11</td>
+      <td>0.14</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>13</td>
+      <td>1886</td>
+      <td>BOLIVAR</td>
+      <td>Constitucion Politica de 1886</td>
+      <td>2.666559e+10</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>4</td>
+      <td>15.706980</td>
+      <td>2.191055</td>
+      <td>MULTIPOLYGON (((-75.24966 10.79804, -75.24926 ...</td>
+      <td>13</td>
+      <td>0.21</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>15</td>
+      <td>1886</td>
+      <td>BOYACA</td>
+      <td>Constitucion Politica de 1886</td>
+      <td>2.307705e+10</td>
+      <td>3</td>
+      <td>2005</td>
+      <td>5</td>
+      <td>15.280968</td>
+      <td>1.883315</td>
+      <td>POLYGON ((-72.01129 7.00944, -72.01029 7.00912...</td>
+      <td>15</td>
+      <td>0.19</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+<section id="georreferenciacion">
+<h2>3. Georreferenciación<a class="headerlink" href="#georreferenciacion" title="Link to this heading">#</a></h2>
+<p>Veamos entonces un mapa coroplético correspondiente al IPM en cada departamento según la información recolectada en la encuesta:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mpl_toolkits.axes_grid1.inset_locator</span><span class="w"> </span><span class="kn">import</span> <span class="n">inset_axes</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.patheffects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">path_effects</span>
+<span class="c1"># Crear figura y ejes principales</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">13</span><span class="p">))</span>
+
+<span class="c1"># Calcular los valores mínimo y máximo de IPM para toda Colombia (incluyendo San Andrés)</span>
+<span class="n">vmin</span> <span class="o">=</span> <span class="n">mapa_col</span><span class="p">[</span><span class="s2">&quot;ipm&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+<span class="n">vmax</span> <span class="o">=</span> <span class="n">mapa_col</span><span class="p">[</span><span class="s2">&quot;ipm&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+
+<span class="c1"># Filtrar San Andrés </span>
+<span class="n">san_andres</span> <span class="o">=</span> <span class="n">mapa_col</span><span class="p">[</span><span class="n">mapa_col</span><span class="p">[</span><span class="s2">&quot;DPTO_CNMBR&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">&quot;ARCHIPIELAGO DE SAN ANDRES&quot;</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+
+<span class="c1"># Crear un GeoDataFrame sin San Andrés para el mapa principal</span>
+<span class="n">mapa_col_sin_sanandres</span> <span class="o">=</span> <span class="n">mapa_col</span><span class="p">[</span><span class="o">~</span><span class="n">mapa_col</span><span class="p">[</span><span class="s2">&quot;DPTO_CNMBR&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">&quot;ARCHIPIELAGO DE SAN ANDRES&quot;</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+
+<span class="c1"># Mapa coroplético principal</span>
+<span class="n">mapa_col_sin_sanandres</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;ipm&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;YlOrRd&quot;</span><span class="p">,</span>
+    <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+    <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
+    <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span>
+    <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span>
+<span class="p">)</span>
+
+<span class="c1"># Etiquetas en el mapa principal</span>
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">mapa_col_sin_sanandres</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">representative_point</span><span class="p">()</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+        <span class="n">text</span><span class="o">=</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;DPTO_CNMBR&quot;</span><span class="p">],</span>
+        <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span>
+        <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span>
+        <span class="n">va</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span>
+        <span class="n">fontsize</span><span class="o">=</span><span class="mf">5.3</span><span class="p">,</span>
+        <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">,</span>
+        <span class="n">path_effects</span><span class="o">=</span><span class="p">[</span><span class="n">path_effects</span><span class="o">.</span><span class="n">Stroke</span><span class="p">(</span><span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">foreground</span><span class="o">=</span><span class="s1">&#39;white&#39;</span><span class="p">),</span> <span class="n">path_effects</span><span class="o">.</span><span class="n">Normal</span><span class="p">()]</span>
+    <span class="p">)</span>
+
+<span class="c1"># Se realiza un zoom a San Andrés</span>
+<span class="n">axins</span> <span class="o">=</span> <span class="n">inset_axes</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="s2">&quot;40%&quot;</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="s2">&quot;40%&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s1">&#39;lower left&#39;</span><span class="p">,</span> 
+                   <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.09</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span> <span class="n">bbox_transform</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">transAxes</span><span class="p">)</span>
+
+<span class="c1"># Graficar solo San Andrés en el eje insertado</span>
+<span class="n">san_andres</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;ipm&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;YlOrRd&quot;</span><span class="p">,</span>
+    <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">axins</span><span class="p">,</span>
+    <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
+    <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span>
+    <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span>
+<span class="p">)</span>
+
+<span class="c1"># Etiqueta en el zoom</span>
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">san_andres</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">representative_point</span><span class="p">()</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">axins</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+        <span class="n">text</span><span class="o">=</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;DPTO_CNMBR&quot;</span><span class="p">],</span>
+        <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">13.44</span><span class="p">),</span>
+        <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span>
+        <span class="n">va</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span>
+        <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+        <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">,</span>
+        <span class="n">path_effects</span><span class="o">=</span><span class="p">[</span><span class="n">path_effects</span><span class="o">.</span><span class="n">Stroke</span><span class="p">(</span><span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">foreground</span><span class="o">=</span><span class="s1">&#39;white&#39;</span><span class="p">),</span> <span class="n">path_effects</span><span class="o">.</span><span class="n">Normal</span><span class="p">()]</span>
+    <span class="p">)</span>
+
+<span class="n">axins</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([])</span>
+<span class="n">axins</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+    <span class="s2">&quot;IPM promedio en los hogares por departamento&quot;</span><span class="p">,</span>
+    <span class="n">pad</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+    <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span>  
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/e2b23b53a57f6eb74a45a4fedb0491386b5afc10aec67b922763f3d0c7606b8c.png" src="_images/e2b23b53a57f6eb74a45a4fedb0491386b5afc10aec67b922763f3d0c7606b8c.png" />
+</div>
+</div>
+<p>Algunas interpretaciones que se pueden hacer de este mapa son las siguientes:</p>
+<ul class="simple">
+<li><p><strong>Desigualdad territorial en el índice</strong>: Se puede apreciar una desigualdad a lo largo del territorio colombiano, cuyos departamentos con mayor índice de pobreza multidimensional son el Archipiélago de San Andrés, Guaviare, Chocó y la Guajira.</p></li>
+<li><p><strong>Departamentos “pobres”</strong>: En promedio, un hogar en el <strong>Archipiélago de San Andrés</strong> es “pobre” según el IPM y el umbral proporcionado por el DANE para esta clasificación. Recordemos que este índice mide las privaciones a las que se debe enfrentar un hogar en Colombia, así que, si bien este departamento es el único que cruza el umbral, en promedio los hogares en otros departamentos como el <strong>Guaviare</strong>, el <strong>Chocó</strong> o la <strong>Guajira</strong> también deben lidiar con bastantes privaciones cada día.</p></li>
+<li><p>Otras regiones con un IPM algo elevado son tanto la <strong>región Caribe</strong> como el <strong>suroccidente del país</strong>.</p></li>
+<li><p>Estas desigualdades que podemos notar pueden deberse a factores como la ubicación en si del departamento, ya que por las condiciones medioambientales del territorio o por como se encuentre distribuido este demográficamente puede haber más o menos dificultades al acceso de servicios públicos, la educación, la salud, etc.</p></li>
+</ul>
+<p>Otro mapa coroplético para ver este índice:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Crear figura y ejes principales</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">13</span><span class="p">))</span>
+
+
+<span class="n">mapa_col</span><span class="p">[</span><span class="s2">&quot;total_fac&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">mapa_col</span><span class="p">[</span><span class="s2">&quot;ipm&quot;</span><span class="p">],</span><span class="n">bins</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span><span class="mf">0.15</span><span class="p">,</span><span class="mf">0.2</span><span class="p">,</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+<span class="c1"># Filtrar San Andrés (ajusta el nombre si es necesario)</span>
+<span class="n">san_andres</span> <span class="o">=</span> <span class="n">mapa_col</span><span class="p">[</span><span class="n">mapa_col</span><span class="p">[</span><span class="s2">&quot;DPTO_CNMBR&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">&quot;ARCHIPIELAGO DE SAN ANDRES&quot;</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+
+<span class="c1"># Crear un GeoDataFrame sin San Andrés para el mapa principal</span>
+<span class="n">mapa_col_sin_sanandres</span> <span class="o">=</span> <span class="n">mapa_col</span><span class="p">[</span><span class="o">~</span><span class="n">mapa_col</span><span class="p">[</span><span class="s2">&quot;DPTO_CNMBR&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">&quot;ARCHIPIELAGO DE SAN ANDRES&quot;</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+
+<span class="c1"># Asegúrate de que total_fac sea categórica</span>
+
+
+<span class="c1"># Mapa coroplético principal (sin San Andrés)</span>
+<span class="n">mapa_col_sin_sanandres</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;total_fac&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Blues&quot;</span><span class="p">,</span>
+    <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+    <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
+    <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+
+<span class="c1"># Etiquetas en el mapa principal</span>
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">mapa_col_sin_sanandres</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">representative_point</span><span class="p">()</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+        <span class="n">text</span><span class="o">=</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;DPTO_CNMBR&quot;</span><span class="p">],</span>
+        <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span>
+        <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span>
+        <span class="n">va</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span>
+        <span class="n">fontsize</span><span class="o">=</span><span class="mf">5.3</span><span class="p">,</span>
+        <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">,</span>
+        <span class="n">path_effects</span><span class="o">=</span><span class="p">[</span><span class="n">path_effects</span><span class="o">.</span><span class="n">Stroke</span><span class="p">(</span><span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">foreground</span><span class="o">=</span><span class="s1">&#39;white&#39;</span><span class="p">),</span> <span class="n">path_effects</span><span class="o">.</span><span class="n">Normal</span><span class="p">()]</span>
+    <span class="p">)</span>
+
+<span class="c1"># Crear un eje insertado (zoom) para San Andrés</span>
+<span class="n">axins</span> <span class="o">=</span> <span class="n">inset_axes</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="s2">&quot;40%&quot;</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="s2">&quot;40%&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s1">&#39;lower left&#39;</span><span class="p">,</span> 
+                   <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.09</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span> <span class="n">bbox_transform</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">transAxes</span><span class="p">)</span>
+
+<span class="c1"># Graficar solo San Andrés en el eje insertado</span>
+<span class="n">san_andres</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;total_fac&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Blues&quot;</span><span class="p">,</span>
+    <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">axins</span><span class="p">,</span>
+    <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
+    <span class="n">legend</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">)</span>
+
+<span class="c1"># Etiqueta en el zoom</span>
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">san_andres</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">representative_point</span><span class="p">()</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">axins</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+        <span class="n">text</span><span class="o">=</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;DPTO_CNMBR&quot;</span><span class="p">],</span>
+        <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">13.44</span><span class="p">),</span>
+        <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span>
+        <span class="n">va</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span>
+        <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+        <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span><span class="p">,</span>
+        <span class="n">path_effects</span><span class="o">=</span><span class="p">[</span><span class="n">path_effects</span><span class="o">.</span><span class="n">Stroke</span><span class="p">(</span><span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">foreground</span><span class="o">=</span><span class="s1">&#39;white&#39;</span><span class="p">),</span> <span class="n">path_effects</span><span class="o">.</span><span class="n">Normal</span><span class="p">()]</span>
+    <span class="p">)</span>
+
+<span class="n">axins</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([])</span>
+<span class="n">axins</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+    <span class="s2">&quot;IPM promedio en los hogares por departamento&quot;</span><span class="p">,</span>
+    <span class="n">pad</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+    <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">fontweight</span><span class="o">=</span><span class="s2">&quot;bold&quot;</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/ecf9a2c35f64b4ed6e565ebe6b818d62a1a4aa49289d056875ac96083a0e4751.png" src="_images/ecf9a2c35f64b4ed6e565ebe6b818d62a1a4aa49289d056875ac96083a0e4751.png" />
+</div>
+</div>
+<p>Este mapa nos brinda perspectivas similares a las ya vistas con el anterior, pero además lo podemos utilizar como un indicador para agrupar los departamentos en el orden en que deberían ser tomados en cuenta para recibir una ayuda prioritaria por parte del gobierno para contrarrestar las privaciones que fueron tomadas como parte del cálculo del IPM.</p>
+</section>
+<section id="conclusiones-del-taller">
+<h2>4. Conclusiones del taller<a class="headerlink" href="#conclusiones-del-taller" title="Link to this heading">#</a></h2>
+<p>La georreferenciación en este tipo de estudios es clave ya que permite un análisis de resultados mucho más preciso cuando es posible graficar los valores de una variable por medio de su ubicación en el planeta, y resulta más amigable visualmente representarlos directamente en un mapa, que, por ejemplo, colocar los 33 departamentos en un gráfico de barras.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Taller #2 Georreferenciación</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contextualizacion">1. Contextualización</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#que-es-el-ipm">1.1 ¿Qué es el IPM?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lugares-encuestados">1.2 Lugares encuestados</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-utilizadas">1.3 Variables utilizadas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivo">1.4 Objetivo</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preprocesamiento-de-los-datos">2. Preprocesamiento de los datos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#librerias">Librerías</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#georreferenciacion">3. Georreferenciación</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusiones-del-taller">4. Conclusiones del taller</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hector Sanjuan
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
