@@ -1849,9 +1849,6 @@ memory usage: 1.3 MB
 <span class="c1"># Crear un GeoDataFrame sin San Andrés para el mapa principal</span>
 <span class="n">mapa_col_sin_sanandres</span> <span class="o">=</span> <span class="n">mapa_col</span><span class="p">[</span><span class="o">~</span><span class="n">mapa_col</span><span class="p">[</span><span class="s2">&quot;DPTO_CNMBR&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">&quot;ARCHIPIELAGO DE SAN ANDRES&quot;</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
 
-<span class="c1"># Asegúrate de que total_fac sea categórica</span>
-
-
 <span class="c1"># Mapa coroplético principal (sin San Andrés)</span>
 <span class="n">mapa_col_sin_sanandres</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
     <span class="n">column</span><span class="o">=</span><span class="s2">&quot;total_fac&quot;</span><span class="p">,</span>
